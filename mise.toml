@@ -18,6 +18,22 @@ run = "uv run --no-sync --group docs --python 3.11 zensical build --clean --stri
 description = "Check that repository licensing metadata agrees"
 run = "python scripts/check_license_consistency.py"
 
+[tasks.example-syntax]
+description = "Syntax-check runnable Markdown examples without Spark or Java"
+run = "python scripts/run_doc_examples.py --check"
+
+[tasks.links]
+description = "Check external links in Markdown documentation"
+run = "python scripts/check_doc_links.py"
+
+[tasks.examples]
+description = "Execute marked examples with the pinned local Spark runtime"
+run = "mise exec java@temurin-17.0.21.1+2 -- uv run --locked --only-group spark-examples --python 3.11 python scripts/run_doc_examples.py"
+
 [tasks.check]
-description = "Check licensing and build the documentation"
-run = ["python scripts/check_license_consistency.py", "uv run --no-sync --group docs --python 3.11 zensical build --clean --strict"]
+description = "Check licensing, example syntax, and build the documentation"
+run = [
+    "python scripts/check_license_consistency.py",
+    "python scripts/run_doc_examples.py --check",
+    "uv run --no-sync --group docs --python 3.11 zensical build --clean --strict",
+]

@@ -148,6 +148,7 @@ This standalone script defines its schema, includes both SQL null and an
 ordinary value, builds the transformation lazily, and makes the action visible
 at the call site. It uses synthetic local data.
 
+<!-- pysparky-example: execute -->
 ```python
 from pyspark.sql import Column, DataFrame, SparkSession, functions as F, types as T
 

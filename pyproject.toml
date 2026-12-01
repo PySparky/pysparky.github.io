@@ -21,3 +21,6 @@ docs = [
     "pymdown-extensions==13.1.2",
     "zensical==0.1.4",
 ]
+spark-examples = [
+    "pyspark==3.5.8",
+]

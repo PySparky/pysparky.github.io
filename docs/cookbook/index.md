@@ -17,6 +17,7 @@ Use `coalesce` when the first non-NULL input has priority. The order of its
 arguments is the precedence rule. SQL NULL is skipped; an empty string and a
 floating-point NaN are values, so they are not skipped by this expression.
 
+<!-- pysparky-example: execute -->
 ```python
 from pyspark.sql import SparkSession, functions as F, types as T
 
@@ -71,6 +72,7 @@ then by enough stable keys to make the ordering total. This example places
 NULL timestamps last and uses a unique `event_id` to break timestamp ties.
 When all timestamps for a key are NULL, the greatest `event_id` wins.
 
+<!-- pysparky-example: execute -->
 ```python
 from datetime import datetime, timezone
 
@@ -138,6 +140,7 @@ their expression model. This recipe removes NULL elements, trims each
 remaining string, and uppercases it. A NULL array remains NULL, an empty array
 remains empty, and a whitespace-only string becomes an empty string.
 
+<!-- pysparky-example: execute -->
 ```python
 from pyspark.sql import SparkSession, functions as F, types as T
 

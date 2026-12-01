@@ -10,4 +10,7 @@ official Spark references and relevant project documentation. Record reused
 material, upstream source, and applicable license in the page and
 `THIRD-PARTY-NOTICES.md` before inclusion. Build dependencies and bundled theme
 assets keep their own licenses; their versions and notices are documented on
-the published site.
+the published site. The LEARN-001 and LEARN-002 examples are independently
+authored against public Spark APIs; no legacy core code or third-party example
+implementation was copied. PySpark and Py4J are locked only in the
+`spark-examples` test group and retain their upstream licenses.
