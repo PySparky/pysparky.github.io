@@ -55,13 +55,13 @@ def request_status(url: str, method: str) -> tuple[int | None, str | None]:
 
 
 def check_link(url: str) -> tuple[str, int | None, str | None]:
-    for attempt in range(2):
+    for attempt in range(4):
         status, reason = request_status(url, "HEAD")
         if status in {405, 501}:
             status, reason = request_status(url, "GET")
-        if status not in RETRYABLE or attempt == 1:
+        if status not in RETRYABLE or attempt == 3:
             return url, status, reason
-        time.sleep(1)
+        time.sleep(2**attempt)
     return url, None, "request failed after retry"
 
 
@@ -77,7 +77,7 @@ def main() -> None:
         return
 
     failures: list[tuple[str, int | None, str | None]] = []
-    with ThreadPoolExecutor(max_workers=8) as executor:
+    with ThreadPoolExecutor(max_workers=4) as executor:
         futures = {executor.submit(check_link, url): url for url in links}
         results = [future.result() for future in as_completed(futures)]
 
