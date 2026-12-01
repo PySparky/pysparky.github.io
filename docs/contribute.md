@@ -5,6 +5,33 @@ tests, and API documentation. Start in the repository that owns the behavior
 you want to change. Check its README, `AGENTS.md`, current issues, pull
 requests, and working tree before editing.
 
+For the public organization-wide workflow, see the [PySparky contribution
+guide](https://github.com/PySparky/.github/blob/main/CONTRIBUTING.md). The
+[engineering policy's feature-admission section](https://github.com/PySparky/.github/blob/main/README.md#feature-admission)
+explains when a recurring problem belongs in a library and when a tested recipe
+is enough. Each repository's own instructions and GitHub protections govern
+its changes.
+
+## Propose a feature
+
+Start with an issue in the repository that owns the behavior. Search its open
+and closed issues and pull requests first. A useful proposal explains:
+
+- The recurring problem and a short native PySpark or standard-library
+  solution, followed by what a reusable helper would improve.
+- The intended API and behavior, including NULL, empty-input, error, ordering,
+  laziness, and action or I/O boundaries that matter to the operation.
+- Which repository should own it, why the behavior is worth maintaining, and
+  whether a documented recipe would solve the problem without another API.
+- Dependency and compatibility impact, with the Python, Spark, and Java
+  versions that need to be exercised.
+- The synthetic tests, runnable documentation, performance evidence and
+  caveats, and release or migration implications.
+
+Use [the public repository catalogue](libraries/index.md) to find the current
+owner. Keep the issue focused; discuss larger or cross-repository designs
+before implementing them.
+
 ## Engineering expectations
 
 - Prefer PySpark's public DataFrame and SQL APIs, and keep transformations
@@ -36,7 +63,18 @@ file's license from package metadata alone. Preserve existing licenses, notices,
 and grants; identify the source and license of any reused code, text, examples,
 or media. See [the licensing policy](about/licensing.md).
 
-Open a focused issue or pull request in the owning repository. Include the
-behavior changed, dependency and compatibility impact, documentation, tests,
-and any release implications. Follow the repository's review and branch
-protection rules.
+## Public contribution workflow
+
+1. Choose the owning project from the [repository catalogue](libraries/index.md)
+   or choose a learning page for a documentation change.
+2. Read that repository's README and instructions, then search its issues and
+   pull requests. Open a focused proposal or report in that repository's public
+   GitHub Issues tab when no existing discussion fits.
+3. Work on a topic branch and submit a pull request to that repository. Describe
+   the change, dependencies, tested versions, tests, documentation, side
+   effects, and release implications. Link the issue when there is one.
+4. Run the checks documented by the repository and report their results
+   accurately. Respond to review and follow that repository's branch protection
+   and merge rules.
+
+Do not claim a package feature is released until its release has been verified.
