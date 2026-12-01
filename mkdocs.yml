@@ -34,6 +34,7 @@ nav:
       - PySpark style guide: learn/style-guide.md
       - Repository examples: learn/examples.md
       - Testing and performance: learn/testing-performance.md
+  - Engineering Handbook: handbook/index.md
   - Cookbook:
       - cookbook/index.md
   - Libraries: libraries/index.md

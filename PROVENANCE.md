@@ -25,3 +25,11 @@ LEARN-005 adds original testing and performance guidance. It links to the
 versioned Apache Spark documentation for PySpark 3.5.8 and contains two small,
 synthetic examples authored for this site; no upstream implementation or prose
 is reproduced.
+
+LEARN-006 adds original production engineering guidance and one synthetic,
+executable PySpark data-quality example. It links to versioned Apache Spark
+3.5.8 documentation, current Apache Iceberg documentation, and the PySparky
+Iceberg-maintenance and data-quality source repositories. Those references
+were consulted for API boundaries only; no third-party or legacy core code or
+prose was copied. The Iceberg SQL generator remains source-only and does not
+execute maintenance operations.
