@@ -33,3 +33,7 @@ Iceberg-maintenance and data-quality source repositories. Those references
 were consulted for API boundaries only; no third-party or legacy core code or
 prose was copied. The Iceberg SQL generator remains source-only and does not
 execute maintenance operations.
+
+The repository-level `AGENTS.md` and the project-tracking addition to
+`docs/contribute.md` are original PySparky guidance derived from issue #11 and
+the owner's one-board decision. No third-party policy text or code was copied.

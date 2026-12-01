@@ -32,6 +32,24 @@ Use [the public repository catalogue](libraries/index.md) to find the current
 owner. Keep the issue focused; discuss larger or cross-repository designs
 before implementing them.
 
+## Project tracking and recovery
+
+PySparky uses one organization-level GitHub Project, **PySparky development**,
+for planned work across all repositories. Keep an issue in the repository that
+owns the outcome and add it to the [shared project](https://github.com/orgs/PySparky/projects).
+Do not create repository-specific or local Kanban boards. For cross-repository
+work, use one parent issue for the shared outcome and link the affected pull
+requests; create another issue only for independently valuable work, and add
+it to the same project.
+
+For substantial work, a maintainer may keep one private `TASK.md` checklist in
+the shared workspace under `.agent/tasks/github/PySparky/<repository>/<issue>/`.
+The issue remains the source of required outcomes. The checklist records only
+tactical steps, dependencies, checkpoints, verification, and blockers. Do not
+create remote issues for temporary implementation steps or commit temporary
+task files to the product repository. On recovery, compare the checklist with
+the branch, commits, worktree, and completed checks before continuing.
+
 ## Engineering expectations
 
 - Prefer PySpark's public DataFrame and SQL APIs, and keep transformations
@@ -69,7 +87,8 @@ or media. See [the licensing policy](about/licensing.md).
    or choose a learning page for a documentation change.
 2. Read that repository's README and instructions, then search its issues and
    pull requests. Open a focused proposal or report in that repository's public
-   GitHub Issues tab when no existing discussion fits.
+   GitHub Issues tab when no existing discussion fits, and add planned work to
+   the single **PySparky development** organization project.
 3. Work on a topic branch and submit a pull request to that repository. Describe
    the change, dependencies, tested versions, tests, documentation, side
    effects, and release implications. Link the issue when there is one.
