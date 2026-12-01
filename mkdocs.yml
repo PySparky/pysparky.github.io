@@ -32,6 +32,8 @@ nav:
       - learn/index.md
       - Getting started: learn/getting-started.md
       - PySpark style guide: learn/style-guide.md
+  - Cookbook:
+      - cookbook/index.md
   - Libraries: libraries/index.md
   - Contributing: contribute.md
   - About:
