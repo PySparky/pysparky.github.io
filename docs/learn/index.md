@@ -16,7 +16,10 @@ operations that execute work on the driver or cluster.
   Spark testing and Protobuf exercises with links to their source and tests.
 - [Testing and performance](testing-performance.md): choose a test boundary,
   inspect query plans, and measure an explicit Spark action carefully.
+- [PySparky Engineering Handbook](../handbook/index.md): prepare and operate
+  PySpark applications with explicit deployment, data quality, Iceberg, and
+  dependency boundaries.
 
 The standalone testing and Protobuf repositories give you complete local
-exercises today. The production handbook will be published here after its
-examples and compatibility claims are verified.
+exercises. The handbook builds on those guides and links to versioned Spark,
+Iceberg, and PySparky project references for production decisions.
