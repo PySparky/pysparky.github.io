@@ -20,3 +20,8 @@ maintained `how-to-test-your-spark` and `Protobuf-example` repositories and
 summarizes their public README/test entry points. No code or page text was
 copied from those repositories. The linked Protobuf notebook and all other
 file-specific source licenses remain governed by their own repositories.
+
+LEARN-005 adds original testing and performance guidance. It links to the
+versioned Apache Spark documentation for PySpark 3.5.8 and contains two small,
+synthetic examples authored for this site; no upstream implementation or prose
+is reproduced.

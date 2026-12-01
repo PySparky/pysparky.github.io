@@ -14,8 +14,9 @@ operations that execute work on the driver or cluster.
   deterministic latest-row selection, and array cleanup.
 - [Examples maintained in PySparky repositories](examples.md): reproducible
   Spark testing and Protobuf exercises with links to their source and tests.
+- [Testing and performance](testing-performance.md): choose a test boundary,
+  inspect query plans, and measure an explicit Spark action carefully.
 
 The standalone testing and Protobuf repositories give you complete local
-exercises today. A broader testing and performance guide and the production
-handbook will be published here after their examples and compatibility claims
-are verified.
+exercises today. The production handbook will be published here after its
+examples and compatibility claims are verified.
