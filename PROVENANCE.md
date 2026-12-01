@@ -14,3 +14,9 @@ the published site. The LEARN-001 and LEARN-002 examples are independently
 authored against public Spark APIs; no legacy core code or third-party example
 implementation was copied. PySpark and Py4J are locked only in the
 `spark-examples` test group and retain their upstream licenses.
+
+DOC-005 adds an original learning page that links to the independently
+maintained `how-to-test-your-spark` and `Protobuf-example` repositories and
+summarizes their public README/test entry points. No code or page text was
+copied from those repositories. The linked Protobuf notebook and all other
+file-specific source licenses remain governed by their own repositories.

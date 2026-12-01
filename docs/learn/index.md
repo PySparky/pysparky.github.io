@@ -12,6 +12,10 @@ operations that execute work on the driver or cluster.
   transformations, make null behavior explicit, and keep execution visible.
 - [Cookbook](../cookbook/index.md): runnable patterns for fallback values,
   deterministic latest-row selection, and array cleanup.
+- [Examples maintained in PySparky repositories](examples.md): reproducible
+  Spark testing and Protobuf exercises with links to their source and tests.
 
-The testing guide and production handbook are planned work. They will be
-published here as their examples and compatibility claims are verified.
+The standalone testing and Protobuf repositories give you complete local
+exercises today. A broader testing and performance guide and the production
+handbook will be published here after their examples and compatibility claims
+are verified.
