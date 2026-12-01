@@ -34,13 +34,14 @@ before implementing them.
 
 ## Project tracking and recovery
 
-PySparky uses one organization-level GitHub Project, **PySparky development**,
-for planned work across all repositories. Keep an issue in the repository that
-owns the outcome and add it to the [shared project](https://github.com/orgs/PySparky/projects).
-Do not create repository-specific or local Kanban boards. For cross-repository
-work, use one parent issue for the shared outcome and link the affected pull
-requests; create another issue only for independently valuable work, and add
-it to the same project.
+Maintainers use one private organization-level GitHub Project as the sole board
+for strategic work across all repositories. Keep each issue in the repository
+that owns the outcome; maintainers with access add unique active issues to the
+shared project. Contributors can propose work through issues in the owning
+repository and do not need Project access. Do not create repository-specific
+or local Kanban boards. For cross-repository work, use one parent issue for the
+shared outcome and link the affected pull requests; create another issue only
+for independently valuable work, and add it to the same project.
 
 For substantial work, a maintainer may keep one private `TASK.md` checklist in
 the shared workspace under `.agent/tasks/github/PySparky/<repository>/<issue>/`.
@@ -87,8 +88,8 @@ or media. See [the licensing policy](about/licensing.md).
    or choose a learning page for a documentation change.
 2. Read that repository's README and instructions, then search its issues and
    pull requests. Open a focused proposal or report in that repository's public
-   GitHub Issues tab when no existing discussion fits, and add planned work to
-   the single **PySparky development** organization project.
+   GitHub Issues tab when no existing discussion fits. Maintainers add accepted
+   strategic work to the shared project; contributors do not need Project access.
 3. Work on a topic branch and submit a pull request to that repository. Describe
    the change, dependencies, tested versions, tests, documentation, side
    effects, and release implications. Link the issue when there is one.
