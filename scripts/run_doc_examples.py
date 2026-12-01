@@ -20,6 +20,7 @@ MARKER = "<!-- pysparky-example: execute -->"
 EXPECTED_SPARK_VERSION = "3.5.8"
 EXPECTED_COUNTS = {
     Path("docs/learn/style-guide.md"): 1,
+    Path("docs/learn/testing-performance.md"): 2,
     Path("docs/cookbook/index.md"): 3,
 }
 
