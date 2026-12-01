@@ -8,7 +8,8 @@ operations that execute work on the driver or cluster.
 
 - [Getting started](getting-started.md): a small, local Spark example and the
   compatibility limits verified so far.
+- [PySpark style guide](style-guide.md): compose native expressions and
+  transformations, make null behavior explicit, and keep execution visible.
 
-The style guide, cookbook, testing guide, and production handbook are planned
-work. They will be published here as their examples and compatibility claims
-are verified.
+The cookbook, testing guide, and production handbook are planned work. They
+will be published here as their examples and compatibility claims are verified.
