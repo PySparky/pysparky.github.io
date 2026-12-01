@@ -31,4 +31,15 @@ Run the same license and strict build checks used for publishing:
 mise run check
 ```
 
+Check external Markdown links or execute the marked local Spark examples:
+
+```sh
+mise run links
+mise run examples
+```
+
+The examples task installs the pinned Temurin JDK through mise and uses the
+locked `spark-examples` uv group. It does not add Spark to the site builder or
+to a PySparky package dependency.
+
 See [Contributing](docs/contribute.md) for writing and review guidance.

@@ -16,6 +16,19 @@ requests, and working tree before editing.
 - Use the repository's pinned `mise` and `uv` workflow and run its checks.
 - Keep documentation examples runnable and describe relevant side effects.
 
+## Runnable documentation examples
+
+Put a complete synthetic Python example in a fenced block and add
+`<!-- pysparky-example: execute -->` immediately before the fence. Mark only
+self-contained snippets that create and stop their own local Spark session,
+include explicit schemas, and assert bounded expected output. Keep public data
+synthetic; never run production writes or use credentials in an example.
+
+Run `mise run check` for the syntax inventory and strict site build. Use
+`mise run links` for external Markdown links and `mise run examples` to execute
+marked snippets with the pinned Spark/Python/Java tuple. Update the example
+inventory in `scripts/run_doc_examples.py` when runnable documents are added.
+
 ## Licensing and provenance
 
 New original code and documentation default to MIT. Do not infer or change a

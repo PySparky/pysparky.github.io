@@ -50,8 +50,10 @@ def main() -> None:
         fail("PROVENANCE.md must require license records for reused work")
 
     notices = read("THIRD-PARTY-NOTICES.md")
+    published_notices = read("docs/about/third-party-notices.md")
     packages = {package["name"].lower().replace("_", "-"): package for package in lock.get("package", [])}
-    docs_group = tomllib.loads(read("pyproject.toml")).get("dependency-groups", {}).get("docs", [])
+    dependency_groups = tomllib.loads(read("pyproject.toml")).get("dependency-groups", {})
+    docs_group = dependency_groups.get("docs", [])
     normalized_group = [dependency.lower() for dependency in docs_group]
     for package_name in ("zensical", "pymdown-extensions"):
         package = packages.get(package_name)
@@ -60,6 +62,13 @@ def main() -> None:
         locked_requirement = f"{package_name}=={package['version']}"
         if locked_requirement not in normalized_group:
             fail(f"the docs dependency group must pin {locked_requirement}")
+
+    spark_group = [
+        dependency.lower()
+        for dependency in dependency_groups.get("spark-examples", [])
+    ]
+    if "pyspark==3.5.8" not in spark_group:
+        fail("the spark-examples group must pin pyspark==3.5.8")
 
     for license_name in ("Apache-2.0", "CC BY 4.0", "SIL OFL 1.1", "CC0", "ISC"):
         if license_name not in notices:
@@ -77,6 +86,8 @@ def main() -> None:
         "pymdown-extensions": ("PyMdown Extensions", "MIT"),
         "markdown": ("Python-Markdown", "BSD-3-Clause"),
         "pygments": ("Pygments", "BSD-2-Clause"),
+        "py4j": ("Py4J", "BSD-3-Clause"),
+        "pyspark": ("PySpark", "Apache-2.0"),
     }
     local_package_name = project["name"].lower().replace("_", "-")
     unlisted_packages = sorted(set(packages) - set(required_notices) - {local_package_name})
@@ -90,6 +101,15 @@ def main() -> None:
         inventory_entry = f"{display_name} {package['version']} | {license_name}"
         if inventory_entry not in notices:
             fail(f"THIRD-PARTY-NOTICES.md must identify {inventory_entry}")
+
+    for package_name in (
+        "PySpark 3.5.8",
+        "Apache-2.0",
+        "Py4J 0.10.9.9",
+        "BSD-3-Clause",
+    ):
+        if package_name not in published_notices:
+            fail(f"published third-party notice must identify {package_name}")
 
     ui_version = packages["zensical-ui"]["version"]
     for collection, notice_file in (

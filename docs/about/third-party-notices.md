@@ -12,3 +12,8 @@ release's license files are in the notice inventory. The generated bundle's
 [JavaScript notices](https://pysparky.github.io/assets/javascripts/LICENSE)
 are served with the site. No third-party source or media is copied into
 PySparky documentation pages without a provenance and license record.
+
+The locked `spark-examples` group includes PySpark 3.5.8 under Apache-2.0 and
+Py4J 0.10.9.9 under BSD-3-Clause only to execute marked synthetic examples.
+They are not dependencies of the site builder or any PySparky package. The
+full inventory links their upstream source, licenses, and bundled notices.
