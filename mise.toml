@@ -1,0 +1,23 @@
+[tools]
+python = "3.11.18"
+uv = "0.13.10"
+
+[tasks.setup]
+description = "Install the locked documentation environment"
+run = "uv sync --locked --group docs --python 3.11"
+
+[tasks.serve]
+description = "Serve the documentation locally with live reload"
+run = "uv run --no-sync --group docs --python 3.11 zensical serve"
+
+[tasks.build]
+description = "Build the documentation with strict link validation"
+run = "uv run --no-sync --group docs --python 3.11 zensical build --clean --strict"
+
+[tasks.license-check]
+description = "Check that repository licensing metadata agrees"
+run = "python scripts/check_license_consistency.py"
+
+[tasks.check]
+description = "Check licensing and build the documentation"
+run = ["python scripts/check_license_consistency.py", "uv run --no-sync --group docs --python 3.11 zensical build --clean --strict"]

@@ -1,0 +1,23 @@
+[project]
+name = "pysparky-docs"
+version = "0.1.0"
+description = "PySparky engineering handbook and documentation portal"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11.5"
+dependencies = []
+
+[project.urls]
+Homepage = "https://pysparky.github.io/"
+Repository = "https://github.com/PySparky/pysparky.github.io"
+Issues = "https://github.com/PySparky/pysparky.github.io/issues"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+docs = [
+    "pymdown-extensions==13.1.2",
+    "zensical==0.1.4",
+]
