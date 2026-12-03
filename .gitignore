@@ -1,4 +1,9 @@
 .venv/
 /site/
+/dist/
+/node_modules/
+/.astro/
+/.api-sources/
+/.cache/
 __pycache__/
 *.py[cod]

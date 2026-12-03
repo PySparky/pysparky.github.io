@@ -3,7 +3,41 @@ name: Documentation site
 on:
   push:
     branches: [main]
+    paths:
+      - "src/**"
+      - "docs/**"
+      - "public/**"
+      - "README.md"
+      - "LICENSE"
+      - "PROVENANCE.md"
+      - "THIRD-PARTY-NOTICES.md"
+      - "astro.config.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "mise.toml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "scripts/**"
+      - ".github/workflows/pages.yml"
   pull_request:
+    paths:
+      - "src/**"
+      - "docs/**"
+      - "public/**"
+      - "README.md"
+      - "LICENSE"
+      - "PROVENANCE.md"
+      - "THIRD-PARTY-NOTICES.md"
+      - "astro.config.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "mise.toml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "scripts/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +50,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -26,28 +63,30 @@ jobs:
           version: 2026.11.14
           install: false
 
-      - name: Install pinned Python and uv
-        run: mise install python@3.11.18 uv@0.13.10
+      - name: Install pinned toolchain
+        run: mise install
 
-      - name: Sync locked documentation dependencies
-        run: mise exec -- uv sync --locked --group docs --python 3.11
+      - name: Check out pinned API sources
+        run: mise run docs:sources
 
-      - name: Check license consistency
-        run: mise exec -- python scripts/check_license_consistency.py
+      - name: Install locked Node dependencies
+        run: mise run docs:install
 
-      - name: Build site
-        run: mise exec -- uv run --no-sync --group docs --python 3.11 zensical build --clean --strict
+      - name: Build and validate static site
+        run: mise run docs:check
 
       - name: Check external documentation links
-        run: mise exec -- python scripts/check_doc_links.py
+        run: mise run links
 
-      - name: Check executable example syntax
-        run: mise exec -- python scripts/run_doc_examples.py --check
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
-          path: site/
+          path: dist/
 
   examples:
     runs-on: ubuntu-latest
@@ -81,9 +120,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy documentation to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

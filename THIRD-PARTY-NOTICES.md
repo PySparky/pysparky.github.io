@@ -1,50 +1,45 @@
 # Third-party notices
 
 Original PySparky website source and text are licensed under MIT. This notice
-does not change the license of third-party software, fonts, or icons used to
-build or render the site.
+records the build tools and preserved asset notices; each dependency keeps its
+own license.
 
-## Locked documentation and example-test dependencies
+## Static site and API extraction toolchain
 
-The `docs` dependency group builds the site. The separate `spark-examples`
-group is used only to execute the marked synthetic examples; it is not a site
-builder or a dependency of any PySparky package. Versions and hashes are
-recorded in [`uv.lock`](uv.lock); each component retains its own license.
+The Astro site is static. Its direct Node.js packages and the exact resolved
+transitive dependency graph are pinned in `package.json` and `pnpm-lock.yaml`.
+The build bundles some dependency code into the deployed static assets.
 
-| Component | License | Source / license |
-| --- | --- | --- |
-| Zensical 0.1.4 | MIT | [Source and license](https://github.com/zensical/zensical/tree/v0.1.4) |
-| Zensical UI 0.0.44 | MIT | [Source and license](https://github.com/zensical/ui/tree/v0.0.44) |
-| Click 8.5.1 | BSD-3-Clause | [Source and license](https://github.com/pallets/click/tree/8.5.1) |
-| Jinja2 3.1.6 | BSD-3-Clause | [Source and license](https://github.com/pallets/jinja/tree/3.1.6) |
-| MarkupSafe 3.0.4 | BSD-3-Clause | [Source and license](https://github.com/pallets/markupsafe/tree/3.0.4) |
-| pathspec 1.1.1 | MPL-2.0 | [Source and license](https://github.com/cpburnz/python-pathspec/tree/v1.1.1) |
-| PyYAML 6.0.4 | MIT | [Source and license](https://github.com/yaml/pyyaml/tree/6.0.4) |
-| Tomli 2.5.0 | MIT | [Source and license](https://github.com/hukkin/tomli/tree/2.5.0) |
-| PyMdown Extensions 13.1.2 | MIT | [Source and license](https://github.com/facelessuser/pymdown-extensions/tree/13.1.2) |
-| Python-Markdown 3.11.4 | BSD-3-Clause | [Source and license](https://github.com/Python-Markdown/markdown/tree/3.11.4) |
-| Pygments 2.21.0 | BSD-2-Clause | [Source and license](https://github.com/pygments/pygments/tree/2.21.0) |
-| PySpark 3.5.8 | Apache-2.0 | [Source](https://github.com/apache/spark/tree/v3.5.8); [LICENSE](https://github.com/apache/spark/blob/v3.5.8/LICENSE); [NOTICE](https://github.com/apache/spark/blob/v3.5.8/NOTICE) |
-| Py4J 0.10.9.9 | BSD-3-Clause | [Source](https://github.com/py4j/py4j/tree/0.10.9.9); [LICENSE](https://github.com/py4j/py4j/blob/0.10.9.9/LICENSE.txt) |
+| Component | Version | License | Source / license |
+| --- | --- | --- | --- |
+| Astro | 7.4.14 | MIT | [Versioned package metadata](https://registry.npmjs.org/astro/7.4.14) |
+| Starlight | 0.43.2 | MIT | [Versioned package metadata](https://registry.npmjs.org/@astrojs%2Fstarlight/0.43.2) |
+| starlight-pydocs | 0.5.1 | MIT | [Source](https://github.com/ewels/starlight-pydocs) |
+| Pagefind | 1.6.0 | MIT | [Source](https://github.com/CloudCannon/pagefind/tree/v1.6.0) |
+| Griffe, Griffe CLI, and Griffe Lib | 2.4.1 | ISC | [Source and license](https://github.com/mkdocstrings/griffe) |
 
-This table lists the full locked dependency set (excluding the non-installed
-local project entry) in `uv.lock`. The PySpark distribution's upstream
-`LICENSE`/`NOTICE` retain notices for bundled components; Py4J is also listed
-as a locked dependency above. The generated site includes the Zensical UI
-JavaScript attribution file at
-[`assets/javascripts/LICENSE`](https://pysparky.github.io/assets/javascripts/LICENSE);
-it retains notices for bundled browser libraries. Review lockfile updates for
-changes in package source or license before deployment.
+The Python tool and example-test dependencies are locked in `uv.lock`:
 
-## Theme icon assets
+| Component | Version | License | Source / license |
+| --- | --- | --- | --- |
+| Colorama | 0.4.6 | BSD-3-Clause | [Source](https://github.com/tartley/colorama/tree/0.4.6) |
+| PySpark | 3.5.8 | Apache-2.0 | [Source](https://github.com/apache/spark/tree/v3.5.8); [LICENSE](https://github.com/apache/spark/blob/v3.5.8/LICENSE); [NOTICE](https://github.com/apache/spark/blob/v3.5.8/NOTICE) |
+| Py4J | 0.10.9.9 | BSD-3-Clause | [Source](https://github.com/py4j/py4j/tree/0.10.9.9); [LICENSE](https://github.com/py4j/py4j/blob/0.10.9.9/LICENSE.txt) |
+| Griffe | 2.4.1 | ISC | [Source and license](https://github.com/mkdocstrings/griffe) |
+| Griffe CLI | 2.4.1 | ISC | [Source and license](https://github.com/mkdocstrings/griffe) |
+| Griffe Lib | 2.4.1 | ISC | [Source and license](https://github.com/mkdocstrings/griffe) |
 
-The theme sets `font: false` and uses system fonts, so the site does not request
-fonts from Google Fonts.
+The `spark-examples` group exists only to execute marked synthetic examples; it
+is not installed by the site builder or required by any PySparky package. The
+`docs` group contains Griffe for source-based API extraction. No Spark session
+is created during documentation builds.
 
-Zensical UI packages multiple icon collections. The site uses the Material
-Design icon set for search and color-scheme controls. Icon files retain their
-upstream terms, including Apache-2.0 for Material Design icons. Other packaged
-collections are not intentionally referenced by the site.
+## Preserved legacy notice asset
+
+The static file [`assets/javascripts/LICENSE`](https://pysparky.github.io/assets/javascripts/LICENSE)
+remains available for existing links from the previous Zensical site. It is a
+notice file retained from Zensical UI 0.0.44, not an active JavaScript bundle.
+Its upstream license records remain available here:
 
 - Material Design icons: Apache-2.0 for most icons; the
   [collection license](https://github.com/zensical/ui/blob/v0.0.44/dist/.icons/material/LICENSE)
@@ -57,6 +52,5 @@ collections are not intentionally referenced by the site.
   see its [license](https://github.com/zensical/ui/blob/v0.0.44/dist/.icons/lucide/LICENSE).
 - [Bundled JavaScript notices](https://github.com/zensical/ui/blob/v0.0.44/dist/assets/javascripts/LICENSE)
 
-These links describe the files distributed with the pinned UI version. If the
-site builder, UI, icon set, or bundle changes, verify the included assets and
-update this notice before deployment.
+The new Astro site uses system fonts. No third-party source or media is copied
+into PySparky documentation pages without a provenance and license record.
