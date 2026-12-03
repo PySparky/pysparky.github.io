@@ -12,23 +12,25 @@ material and dependencies retain their original licenses; see
 
 ## Work locally
 
-Install the pinned tools and locked documentation dependencies:
+Install the pinned tools, prepare the pinned API sources, and install the
+locked site dependencies:
 
 ```sh
-mise install python@3.11.18 uv@0.13.10
-mise run setup
+mise install python@3.11.18 uv@0.13.10 node@22.23.5 pnpm@12.26.0
+mise run docs:sources
+mise run docs:install
 ```
 
-Preview changes at `http://127.0.0.1:8000/`:
+Preview changes at the local Astro development URL:
 
 ```sh
-mise run serve
+mise run docs:dev
 ```
 
-Run the same license and strict build checks used for publishing:
+Build and validate the static site and generated API references:
 
 ```sh
-mise run check
+mise run docs:check
 ```
 
 Check external Markdown links or execute the marked local Spark examples:
@@ -42,4 +44,6 @@ The examples task installs the pinned Temurin JDK through mise and uses the
 locked `spark-examples` uv group. It does not add Spark to the site builder or
 to a PySparky package dependency.
 
-See [Contributing](docs/contribute.md) for writing and review guidance.
+See [Contributing](src/content/docs/contribute.md) for writing and review
+guidance. The site uses Astro and Starlight; Python API pages are generated
+from commit-pinned package sources by starlight-pydocs and Griffe.

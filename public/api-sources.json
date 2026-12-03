@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "griffeVersion": "2.4.1",
+  "packages": [
+    {
+      "distribution": "pysparky-ai",
+      "version": "0.1.0",
+      "name": "pysparky_ai",
+      "repository": "PySparky/pysparky-ai",
+      "checkout": "pysparky-ai",
+      "revision": "8af5424b9ed84bc25e05b8cb7698367e1cc89478",
+      "search": "src"
+    },
+    {
+      "distribution": "pysparky-config",
+      "version": "0.1.0",
+      "name": "pysparky_config",
+      "repository": "PySparky/pysparky-config",
+      "checkout": "pysparky-config",
+      "revision": "af4b54281ec8606184de09177ebf2ae4c49d57f0",
+      "search": "src"
+    },
+    {
+      "distribution": "pysparky-data-quality",
+      "version": "0.1.0",
+      "name": "pysparky_data_quality",
+      "repository": "PySparky/pysparky-data-quality",
+      "checkout": "pysparky-data-quality",
+      "revision": "46facb9e156e26dfd76fa534c81f75749c7879d8",
+      "search": "src"
+    },
+    {
+      "distribution": "pysparky-pipeline",
+      "version": "0.1.0",
+      "name": "pysparky_pipeline",
+      "repository": "PySparky/pysparky-pipeline",
+      "checkout": "pysparky-pipeline",
+      "revision": "4a64f789246a4be5067124ee05e3c2d06ae49631",
+      "search": "src"
+    },
+    {
+      "distribution": "pyiceberg-maintenance",
+      "version": "0.1.0",
+      "name": "pyiceberg_maintenance",
+      "docstringStyle": "numpy",
+      "repository": "PySparky/pyiceberg-procedure",
+      "checkout": "pyiceberg-procedure",
+      "revision": "f01b27084c34cbf95462947f4405f5a5a9628d24",
+      "search": "src"
+    }
+  ]
+}

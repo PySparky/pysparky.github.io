@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
+DOCS = ROOT / "src" / "content" / "docs"
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]+\]\((https?://[^\s)]+)(?:\s+[^)]*)?\)")
 AUTOLINK = re.compile(r"<(https?://[^>]+)>")
 CODE_FENCE = re.compile(r"```.*?```", flags=re.DOTALL)

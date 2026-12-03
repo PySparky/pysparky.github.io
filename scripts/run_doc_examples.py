@@ -15,14 +15,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
+DOCS = ROOT / "src" / "content" / "docs"
 MARKER = "<!-- pysparky-example: execute -->"
 EXPECTED_SPARK_VERSION = "3.5.8"
 EXPECTED_COUNTS = {
-    Path("docs/learn/style-guide.md"): 1,
-    Path("docs/learn/testing-performance.md"): 2,
-    Path("docs/cookbook/index.md"): 3,
-    Path("docs/handbook/index.md"): 1,
+    Path("src/content/docs/learn/style-guide.md"): 1,
+    Path("src/content/docs/learn/testing-performance.md"): 2,
+    Path("src/content/docs/cookbook/index.md"): 3,
+    Path("src/content/docs/handbook/index.md"): 1,
 }
 
 
